@@ -9,64 +9,64 @@
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style id="hero3d-css">
-/* ===== FUTURISTIC 3D HERO BANNER ===== */
-.hero{padding:0!important;min-height:350px;perspective:1000px;perspective-origin:50% 40%;isolation:isolate;overflow:hidden;
+/* ===== FUTURISTIC 3D HERO — built to be light: only transform/opacity are animated, no blur / blend / backdrop filters ===== */
+.hero{padding:0!important;display:flex;flex-direction:column;overflow:hidden;contain:layout paint;isolation:isolate;
   background:radial-gradient(120% 90% at 80% 0%,#a30000 0%,#2a0005 55%,#0c0003 100%)!important}
 .hero::after{display:none!important}
-.hero-stage{position:relative;min-height:350px;padding:16px 14px 50px;transform-style:preserve-3d;
-  transform:scale(1.045) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .14s ease-out;will-change:transform}
-/* the banner image: full width, full height, pushed back in 3D so it parallaxes */
-#hero-img-container{position:absolute;inset:0;z-index:0;transform:translateZ(-60px) scale(1.18);overflow:hidden}
+.hero-main{position:relative;flex:1;min-height:318px;padding:16px 14px 18px;overflow:hidden}
+.hero-bgwrap{position:absolute;inset:-10px;z-index:0;animation:h3Sway 9s ease-in-out infinite}
+@keyframes h3Sway{0%,100%{transform:perspective(900px) rotateY(-2deg) rotateX(.6deg)}50%{transform:perspective(900px) rotateY(2deg) rotateX(-.6deg)}}
+.hero-bgtilt{position:absolute;inset:0;will-change:transform;transition:transform .12s linear}
+#hero-img-container{position:absolute;inset:0;overflow:hidden}
 #hero-img-container .hero-img{position:absolute!important;inset:0!important;right:auto!important;top:auto!important;width:100%!important;height:100%!important;
-  border-radius:0!important;object-fit:cover;opacity:1!important;filter:saturate(1.15) contrast(1.06);
-  transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.06);transition:transform .14s ease-out}
+  border-radius:0!important;object-fit:cover;opacity:1!important}
+.hero-gridc{position:absolute;left:0;right:0;bottom:0;width:100%;height:54%}
+.hero-scan{position:absolute;left:0;right:0;top:46%;height:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,150,150,.95),transparent);animation:h3Scan 3s cubic-bezier(.5,0,1,.6) infinite}
+.hero-scan.s2{animation-delay:-1s}.hero-scan.s3{animation-delay:-2s}
+@keyframes h3Scan{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(165px);opacity:0}}
 .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,rgba(8,0,3,.78) 0%,rgba(8,0,3,.46) 50%,rgba(8,0,3,.04) 100%),linear-gradient(0deg,rgba(8,0,3,.62) 0%,rgba(8,0,3,0) 42%)}
-.hero-grid{position:absolute;left:-40%;right:-40%;bottom:24px;height:85%;z-index:2;pointer-events:none;
-  background-image:linear-gradient(rgba(255,110,110,1) 3px,transparent 3px),linear-gradient(90deg,rgba(255,110,110,1) 3px,transparent 3px);background-size:40px 40px;mix-blend-mode:screen;
-  transform:translateZ(-10px) perspective(280px) rotateX(64deg);transform-origin:50% 100%;filter:drop-shadow(0 0 5px rgba(255,60,60,.9));
-  -webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.85) 35%,transparent 100%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.85) 35%,transparent 100%);animation:h3Grid 2.2s linear infinite}
-@keyframes h3Grid{from{background-position:0 0,0 0}to{background-position:0 40px,40px 0}}
-.hero-orb{position:absolute;z-index:1;border-radius:50%;filter:blur(26px);pointer-events:none;animation:h3Float 7s ease-in-out infinite}
-.hero-orb.o1{width:160px;height:160px;right:-34px;top:26px;background:radial-gradient(circle,rgba(255,60,60,.7),transparent 70%)}
-.hero-orb.o2{width:120px;height:120px;left:32%;bottom:34px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%);animation-delay:-3s}
-@keyframes h3Float{0%,100%{transform:translate3d(0,0,30px)}50%{transform:translate3d(10px,-16px,30px)}}
+  background:linear-gradient(90deg,rgba(8,0,3,.78) 0%,rgba(8,0,3,.46) 50%,rgba(8,0,3,.04) 100%),linear-gradient(0deg,rgba(8,0,3,.55) 0%,rgba(8,0,3,0) 42%)}
+.hero-orb{position:absolute;z-index:1;border-radius:50%;pointer-events:none}
+.hero-orb.o1{width:210px;height:210px;right:-60px;top:6px;background:radial-gradient(circle,rgba(255,60,60,.55),rgba(255,60,60,0) 68%)}
+.hero-orb.o2{width:170px;height:170px;left:30%;bottom:20px;background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 68%)}
 .hero-particles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.hero-particles i{position:absolute;bottom:-10px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,80,80,.9);opacity:0;animation:h3Rise linear infinite}
-@keyframes h3Rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-340px);opacity:0}}
-.hero-glare{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;
-  background:radial-gradient(circle at var(--gx,62%) var(--gy,18%),rgba(255,255,255,.24),transparent 46%)}
+.hero-particles i{position:absolute;bottom:-12px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff 0%,rgba(255,90,90,.85) 38%,rgba(255,90,90,0) 70%);animation:h3Rise linear infinite}
+@keyframes h3Rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-320px);opacity:0}}
 .hero-sweep{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.hero-sweep::before{content:'';position:absolute;top:-10%;bottom:-10%;width:34%;left:-50%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-18deg);animation:h3Sweep 5s ease-in-out infinite}
-@keyframes h3Sweep{0%{left:-50%}55%,100%{left:130%}}
-.hero-hud i{position:absolute;width:20px;height:20px;border:2px solid rgba(255,255,255,.78);z-index:4;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,60,60,.9))}
+.hero-sweep::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:34%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-120%) skewX(-18deg);animation:h3Sweep 5s ease-in-out infinite}
+@keyframes h3Sweep{0%{transform:translateX(-120%) skewX(-18deg)}55%,100%{transform:translateX(420%) skewX(-18deg)}}
+.hero-hud i{position:absolute;width:20px;height:20px;border:2px solid rgba(255,255,255,.8);z-index:4;pointer-events:none}
 .hero-hud .tl{left:8px;top:8px;border-right:0;border-bottom:0}
 .hero-hud .tr{right:8px;top:8px;border-left:0;border-bottom:0}
-.hero-hud .bl{left:8px;bottom:34px;border-right:0;border-top:0}
-.hero-hud .br{right:8px;bottom:34px;border-left:0;border-top:0}
-.hero-content{position:relative;z-index:3;transform:translateZ(40px)}
-.hero-search-bar{background:rgba(18,0,6,.5)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 0 18px rgba(255,40,40,.25),inset 0 0 12px rgba(255,255,255,.05)}
-.hero-tag{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  display:inline-flex!important;align-items:center;gap:7px;letter-spacing:1.4px;box-shadow:0 0 14px rgba(255,60,60,.45)}
-.hero-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:h3Pulse 1.4s ease-in-out infinite}
+.hero-hud .bl{left:8px;bottom:8px;border-right:0;border-top:0}
+.hero-hud .br{right:8px;bottom:8px;border-left:0;border-top:0}
+.hero-content{position:relative;z-index:3;will-change:transform;transition:transform .12s linear}
+.hero-search-bar{background:rgba(18,0,6,.66)!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 0 14px rgba(255,40,40,.25)}
+.hero-tag{background:rgba(40,0,8,.55)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38);
+  display:inline-flex!important;align-items:center;gap:7px;letter-spacing:1.4px}
+.hero-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff3b3b;animation:h3Pulse 1.4s ease-in-out infinite}
 @keyframes h3Pulse{50%{transform:scale(1.6);opacity:.5}}
-.hero h1{font-size:32px!important;line-height:1.08!important;letter-spacing:.3px;text-shadow:0 0 22px rgba(255,50,50,.55),0 3px 0 rgba(0,0,0,.35)}
-.hero h1 span{color:transparent!important;display:inline-block;
-  background:linear-gradient(90deg,#fff 0%,#ffb3b3 30%,#fff 55%,#ff6a6a 80%,#fff 100%);background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;animation:h3Shine 3.2s linear infinite;filter:drop-shadow(0 0 10px rgba(255,60,60,.7));text-shadow:none}
-@keyframes h3Shine{from{background-position:0% 0}to{background-position:220% 0}}
+.hero h1{font-size:32px!important;line-height:1.08!important;letter-spacing:.3px;text-shadow:0 0 18px rgba(255,50,50,.5),0 3px 0 rgba(0,0,0,.35)}
+.hero h1 span{color:transparent!important;display:inline-block;background:linear-gradient(90deg,#fff 0%,#ffc2c2 45%,#ff7a7a 100%);
+  -webkit-background-clip:text;background-clip:text;text-shadow:none}
 .hero p{color:rgba(255,235,235,.9)!important;max-width:82%;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.hero-btn{background:linear-gradient(135deg,#fff,#ffe1e1)!important;color:#c40000!important;letter-spacing:.4px;animation:h3Btn 2.2s ease-out infinite}
-@keyframes h3Btn{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 6px 20px rgba(255,40,40,.45)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 6px 20px rgba(255,40,40,.45)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 6px 20px rgba(255,40,40,.45)}}
-.hero-ticker{position:absolute;left:0;right:0;bottom:0;height:26px;z-index:4;overflow:hidden;background:rgba(10,0,4,.74);
-  border-top:1px solid rgba(255,70,70,.55);display:flex;align-items:center;transform:translateZ(30px)}
-.hero-ticker-track{display:flex;white-space:nowrap;animation:h3Tick 26s linear infinite;font-size:10.5px;font-weight:700;letter-spacing:1.6px;color:#fff;text-transform:uppercase}
+.hero-btn{position:relative;background:linear-gradient(135deg,#fff,#ffe1e1)!important;color:#c40000!important;letter-spacing:.4px;box-shadow:0 6px 18px rgba(255,40,40,.4)!important}
+.hero-btn::after{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(255,255,255,.75);pointer-events:none;animation:h3Ring 2.2s ease-out infinite}
+@keyframes h3Ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.18,1.4);opacity:0}}
+/* the marquee lives OUTSIDE the tilting banner, in normal flow, so it is always fully visible */
+.hero-ticker{position:relative;z-index:5;flex:none;height:32px;overflow:hidden;background:#0b0004;border-top:1px solid rgba(255,80,80,.75);display:flex;align-items:center}
+.hero-ticker-track{display:flex;width:max-content;white-space:nowrap;will-change:transform;animation:h3Tick 22s linear infinite;
+  font-size:12px;font-weight:800;letter-spacing:1.6px;color:#fff;text-transform:uppercase;line-height:32px}
 .hero-ticker-track span{padding:0 18px}
 .hero-ticker-track span::after{content:'◆';margin-left:18px;color:#ff3b3b}
 @keyframes h3Tick{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.hero *,.hero-stage{animation:none!important;transition:none!important}}
+/* automatic light mode: weak phones / low frame rate / reduced motion */
+.hero.lite .hero-bgwrap,.hero.lite .hero-scan,.hero.lite .hero-particles,.hero.lite .hero-sweep,.hero.lite .hero-btn::after{animation:none!important;display:none}
+.hero.lite .hero-bgwrap{display:block}
+.hero.hero-off *,.hero.hero-off *::before,.hero.hero-off *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.hero *,.hero *::before,.hero *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -133,16 +133,18 @@
 <div class="page active" id="page-shop">
   <div class="scroll">
     <div class="hero" id="hero-section">
-      <div class="hero-stage" id="hero-stage">
-        <div id="hero-img-container"></div>
+      <div class="hero-main" id="hero-stage">
+        <div class="hero-bgwrap"><div class="hero-bgtilt" id="hero-bgtilt">
+          <div id="hero-img-container"></div>
+          <canvas class="hero-gridc" id="hero-gridc"></canvas>
+          <div class="hero-scan s1"></div><div class="hero-scan s2"></div><div class="hero-scan s3"></div>
+        </div></div>
         <div class="hero-shade"></div>
         <div class="hero-orb o1"></div><div class="hero-orb o2"></div>
-        <div class="hero-grid"></div>
         <div class="hero-particles" id="hero-particles"></div>
-        <div class="hero-glare"></div>
         <div class="hero-sweep"></div>
         <div class="hero-hud"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-        <div class="hero-content">
+        <div class="hero-content" id="hero-content">
           <div class="hero-search-bar" onclick="goSearch()">
             <span class="hero-search-icon">🔍</span>
             <span class="hero-search-placeholder">Search teams, kits, leagues…</span>
@@ -152,11 +154,11 @@
           <p id="hero-subtitle">Authentic kits from top leagues worldwide</p>
           <button class="hero-btn" onclick="document.getElementById('cats-bar').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
         </div>
-        <div class="hero-ticker"><div class="hero-ticker-track">
-          <span>Official Kits</span><span>Custom Name &amp; Number</span><span>3D Locker Rooms</span><span>Order in Telegram</span>
-          <span>Official Kits</span><span>Custom Name &amp; Number</span><span>3D Locker Rooms</span><span>Order in Telegram</span>
-        </div></div>
       </div>
+      <div class="hero-ticker"><div class="hero-ticker-track">
+        <span>Official Kits</span><span>Custom Name &amp; Number</span><span>3D Locker Rooms</span><span>Order in Telegram</span>
+        <span>Official Kits</span><span>Custom Name &amp; Number</span><span>3D Locker Rooms</span><span>Order in Telegram</span>
+      </div></div>
     </div>
     <div class="sec-title" id="shop-sec-title">Leagues</div>
     <div class="cats" id="cats-bar"></div>
@@ -1623,52 +1625,68 @@ function renderHero(){
   document.getElementById('hero-tag').textContent=h.tag||'';
   document.getElementById('hero-title').innerHTML=`${h.h1a||'Official'}<br><span>${h.h1b||'Football Jerseys'}</span>`;
   document.getElementById('hero-subtitle').textContent=h.sub||'';
-  document.getElementById('hero-img-container').innerHTML=h.imgUrl?`<img class="hero-img" src="${h.imgUrl}" onerror="this.style.display='none'">`:'';
+  document.getElementById('hero-img-container').innerHTML=h.imgUrl?`<img class="hero-img" decoding="async" src="${h.imgUrl}" onerror="this.style.display='none'">`:'';
   initHero3D();
 }
-// ── FUTURISTIC 3D HERO: tilt + parallax + particles ──────────────────
+// ── FUTURISTIC 3D HERO (light version) ───────────────────────────────
+function drawHeroGrid(cv){
+  if(!cv||cv.__d) return; cv.__d=1;
+  const W=640,H=240; cv.width=W; cv.height=H;
+  const g=cv.getContext('2d'); if(!g) return;
+  const vx=W/2,vy=-H*0.85,n=9;
+  const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'rgba(255,90,90,0)'); gr.addColorStop(1,'rgba(255,110,110,.95)');
+  g.strokeStyle=gr; g.lineWidth=1.6;
+  for(let i=-12;i<=12;i++){ const xb=vx+i*70; g.beginPath(); g.moveTo(vx+(xb-vx)*(0-vy)/(H-vy),0); g.lineTo(xb,H); g.stroke(); }
+  g.lineWidth=1.4;
+  for(let j=1;j<=n;j++){ const y=H*Math.pow(j/n,2.1); g.strokeStyle='rgba(255,110,110,'+(0.15+0.8*j/n).toFixed(2)+')'; g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+}
 function initHero3D(){
-  const hero=document.getElementById('hero-section'),stage=document.getElementById('hero-stage');
-  if(!hero||!stage||hero.__h3) return; hero.__h3=true;
+  const hero=document.getElementById('hero-section');
+  if(!hero||hero.__h3) return; hero.__h3=true;
+  const main=document.getElementById('hero-stage'),tilt=document.getElementById('hero-bgtilt'),content=document.getElementById('hero-content');
+  drawHeroGrid(document.getElementById('hero-gridc'));
   const pc=document.getElementById('hero-particles');
   if(pc&&!pc.children.length){
-    for(let i=0;i<22;i++){
-      const p=document.createElement('i'),sz=2+Math.random()*4;
-      p.style.left=(Math.random()*100)+'%';p.style.width=p.style.height=sz+'px';
-      p.style.animationDuration=(6+Math.random()*7)+'s';p.style.animationDelay=(-Math.random()*10)+'s';
+    for(let i=0;i<8;i++){
+      const p=document.createElement('i'),sz=6+Math.random()*7;
+      p.style.left=(5+Math.random()*90)+'%'; p.style.width=p.style.height=sz+'px';
+      p.style.animationDuration=(7+Math.random()*6)+'s'; p.style.animationDelay=(-Math.random()*10)+'s';
       pc.appendChild(p);
     }
   }
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let tx=0,ty=0,cx=0,cy=0,raf=0,idle=true,gyro=false,vis=true,last=0;
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  function aim(x,y){ const r=hero.getBoundingClientRect(); if(!r.width) return; tx=clamp(((x-r.left)/r.width-.5)*2,-1,1); ty=clamp(((y-r.top)/r.height-.5)*2,-1,1); idle=false; }
-  hero.addEventListener('pointermove',e=>aim(e.clientX,e.clientY),{passive:true});
-  hero.addEventListener('touchmove',e=>{const t=e.touches[0]; if(t) aim(t.clientX,t.clientY);},{passive:true});
-  ['pointerleave','touchend','touchcancel'].forEach(n=>hero.addEventListener(n,()=>{idle=true;},{passive:true}));
-  window.addEventListener('deviceorientation',e=>{
-    if(e.gamma==null||e.beta==null) return; gyro=true;
-    if(idle){ tx=clamp(e.gamma/28,-1,1); ty=clamp((e.beta-50)/28,-1,1); }
-  },{passive:true});
-  function frame(now){
-    raf=requestAnimationFrame(frame);
-    if(now-last<24) return; last=now;
-    if(idle&&!gyro){ tx=Math.sin(now/1900)*0.55; ty=Math.cos(now/2500)*0.3; }
-    cx+=(tx-cx)*0.08; cy+=(ty-cy)*0.08;
-    stage.style.setProperty('--rx',(-cy*5).toFixed(2)+'deg');
-    stage.style.setProperty('--ry',(cx*7).toFixed(2)+'deg');
-    stage.style.setProperty('--px',(-cx*14).toFixed(1)+'px');
-    stage.style.setProperty('--py',(-cy*8).toFixed(1)+'px');
-    stage.style.setProperty('--gx',(50+cx*42).toFixed(1)+'%');
-    stage.style.setProperty('--gy',(30+cy*30).toFixed(1)+'%');
+  const weak=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=3)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(weak) hero.classList.add('lite');
+  // pause every animation while the banner is off-screen or the app is in the background
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>hero.classList.toggle('hero-off',!es[0].isIntersecting),{threshold:0.02}).observe(hero);
+  document.addEventListener('visibilitychange',()=>hero.classList.toggle('hero-off',document.hidden));
+  // tilt: runs only while a finger/mouse is moving over the banner (no always-on JS loop)
+  let pend=0,px=0,py=0;
+  function apply(){
+    pend=0; if(hero.classList.contains('lite')) return;
+    tilt.style.transform='perspective(800px) rotateX('+(-py*4).toFixed(2)+'deg) rotateY('+(px*6).toFixed(2)+'deg) translate3d('+(-px*10).toFixed(1)+'px,'+(-py*6).toFixed(1)+'px,0)';
+    content.style.transform='translate3d('+(px*5).toFixed(1)+'px,'+(py*3).toFixed(1)+'px,0)';
   }
-  function run(on){ if(on&&!raf) raf=requestAnimationFrame(frame); else if(!on&&raf){cancelAnimationFrame(raf);raf=0;} }
-  if('IntersectionObserver' in window) new IntersectionObserver(es=>{vis=es[0].isIntersecting;run(vis&&!document.hidden);},{threshold:0.05}).observe(hero);
-  document.addEventListener('visibilitychange',()=>run(vis&&!document.hidden));
-  run(true);
+  function aim(x,y){
+    const r=main.getBoundingClientRect(); if(!r.width) return;
+    px=Math.max(-1,Math.min(1,((x-r.left)/r.width-.5)*2)); py=Math.max(-1,Math.min(1,((y-r.top)/r.height-.5)*2));
+    if(!pend) pend=requestAnimationFrame(apply);
+  }
+  hero.addEventListener('touchmove',e=>{const t=e.touches[0]; if(t) aim(t.clientX,t.clientY);},{passive:true});
+  hero.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') aim(e.clientX,e.clientY); },{passive:true});
+  const rest=()=>{px=0;py=0; if(!pend) pend=requestAnimationFrame(apply);};
+  ['touchend','touchcancel','pointerleave'].forEach(n=>hero.addEventListener(n,rest,{passive:true}));
+  // frame-rate probe: if this phone struggles, switch the banner to its light version automatically
+  if(!weak){
+    let n=0,t0=0,slow=0;
+    const probe=t=>{
+      if(hero.classList.contains('lite')) return;
+      if(t0){ if(t-t0>34) slow++; n++; } t0=t;
+      if(n<50) requestAnimationFrame(probe);
+      else if(slow>14){ hero.classList.add('lite'); tilt.style.transform=''; content.style.transform=''; }
+    };
+    setTimeout(()=>requestAnimationFrame(probe),900);
+  }
 }
-
-
 function kitIcon(t){ return {'Home Kit':'🏠','Away Kit':'✈️','Third Kit':'3️⃣','Goalkeeper':'🧤','Training Top':'💪','Shorts':'👖','UCL Edition':'🏆','Local':'🇪🇹'}[t]||'⚽'; }
 
 function renderLeagueTabs(){
